@@ -539,9 +539,9 @@ gateway.<region>.prod.aws.tidbcloud.com:4000 / astrosetupsdb  (TiDB Starter)
 | 2 | Repo: `vercel.json` (container) back, `dumps/import-tidb.ps1`, `.env.example`, `docs/DEPLOY-VERCEL.md` | Agente | ✅ COMPLETADA (17/11/2026) |
 | 3 | Verificación: `mvn clean package` + `npm run lint && npm run build` + `docker build` + arranque de prueba | Agente | ✅ COMPLETADA (17/11/2026): backend BUILD SUCCESS (1 test H2), front lint 0 errores / build OK (21 s), imagen Docker OK, contenedor arranca con env vars `prod` y falla limpio (exit 1) sin DB (esperado) |
 | 4 | TiDB: cuenta + instancia Starter + schema + import dump + conteos | **Usuario + Agente** | ✅ COMPLETADA (17/11/2026): instancia Starter AWS us-east-1, dump importado, conteos exactos (21/114/24/26/40/6/10/12), usuarios admin/superadmin/cliente ACTIVE |
-| 5 | Vercel: proyecto backend (root `astrosetupsback`, Container) + 8 env vars | **Usuario** (guiado) | ⬜ pendiente |
-| 6 | Vercel: actualizar `VITE_API_BASE_URL` + Redeploy del front | **Usuario** (guiado) | ⬜ pendiente |
-| 7 | Smoke test: health, login, catálogo, checkout (checklist QA) | Agente/Usuario | ⬜ pendiente |
+| 5 | Vercel: proyecto backend (root `astrosetupsback`, Container) + 8 env vars | **Usuario** (guiado) | ✅ COMPLETADA (17/11/2026): `ecomercefullstack-astrosetupsback.vercel.app`, health UP, catálogo 200 (112 productos), login ADMIN/CLIENT/SUPER_ADMIN OK |
+| 6 | Vercel: actualizar `VITE_API_BASE_URL` + Redeploy del front | **Usuario** (guiado) | ✅ COMPLETADA (17/11/2026): bundle `index-DJorvh62.js` apunta a `ecomercefullstack-astrosetupsback.vercel.app/api`, sin rastro del Railway muerto |
+| 7 | Smoke test: health, login, catálogo, checkout (checklist QA) | Agente/Usuario | ✅ COMPLETADA (17/11/2026): Suite A remota **44 PASS / 2 FAIL** = baseline oct-2026 (solo defectos conocidos M1 y B1); CORS con `Access-Control-Allow-Origin: https://ecomerce-full-stack.vercel.app` |
 | 8 | Operación beta: monitoreo de Usage en Vercel durante los 15 días | Usuario | ⬜ pendiente |
 
 > Reglas de trazabilidad: este README es el registro maestro (cada fase se marca aquí

@@ -18,7 +18,7 @@ export default function CategoryGrid({ categories }: CategoryGridProps) {
   let halfIndex = 0;
 
   return (
-    <div className="grid grid-cols-2 gap-6 p-2">
+    <div className="grid grid-cols-2 gap-3 sm:gap-6 p-2">
       {categories.map((category, index) => {
         const isFull = category.span === 'full';
         const isRightColumn = !isFull && halfIndex % 2 === 1;

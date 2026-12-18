@@ -1,4 +1,4 @@
-﻿$ErrorActionPreference = 'SilentlyContinue'
+$ErrorActionPreference = 'SilentlyContinue'
 $BASE = 'http://localhost:8081/api'
 $RESULTS = [System.Collections.ArrayList]::new()
 
@@ -102,9 +102,9 @@ T 'A5.3' 'Actualizar producto QA' ($resp.s -eq 200) "status=$($resp.s)"
 $resp = Api POST '/catalog/products/_search' @{ page = 0; size = 5; query = 'QA Producto' } $TOK
 $j = J $resp.b
 T 'A5.4' 'Producto QA visible en search' ($resp.s -eq 200 -and $j.totalElements -ge 1) "total=$($j.totalElements)"
-$resp = Api DELETE "/catalog/products/$($qp.id)" $TOK
+$resp = Api DELETE "/catalog/products/$($qp.id)" $null $TOK
 T 'A5.5' 'Eliminar producto QA' ($resp.s -in 200,204) "status=$($resp.s)"
-$resp = Api DELETE '/catalog/products/999999' $TOK
+$resp = Api DELETE '/catalog/products/999999' $null $TOK
 T 'A5.6' 'Eliminar producto inexistente -> 404' ($resp.s -eq 404) "status=$($resp.s)"
 
 # ============ A6 ADMIN PEDIDOS ============
@@ -118,10 +118,10 @@ T 'A6.2' 'Filtro status=PENDING' ($resp.s -eq 200 -and ($j.totalElements -eq 0 -
 $pendId = ($j.orders | Where-Object { $_.status -eq 'PENDING' } | Select-Object -First 1).id
 $resp = Api PUT "/sales/orders/$pendId/status" @{ status = 'IN_PREPARATION'; observation = 'QA test' } $TOK
 T 'A6.3' "Transicion pedido #$pendId PENDING->IN_PREPARATION" ($resp.s -eq 200) "status=$($resp.s)"
-$resp = Api GET '/sales/stats' $TOK
+$resp = Api GET '/sales/stats' $null $TOK
 $j = J $resp.b
 T 'A6.4' 'Sales stats 200' ($resp.s -eq 200) "status=$($resp.s)"
-$resp = Api GET '/sales/stats/series?period=7d' $TOK
+$resp = Api GET '/sales/stats/series?period=7d' $null $TOK
 $j = J $resp.b
 T 'A6.5' 'Serie 7d con 7 puntos' ($resp.s -eq 200 -and $j.points.Count -eq 7) "status=$($resp.s) points=$($j.points.Count)"
 
@@ -133,10 +133,10 @@ $resp = Api POST '/customers/_search' @{ page = 0; size = 10; role = 'ADMIN' } $
 $j = J $resp.b
 $admins = @($j.content | Where-Object { $_.role -eq 'ADMIN' }).Count
 T 'A7.2' 'Filtro role=ADMIN' ($resp.s -eq 200 -and $admins -gt 0) "admins=$admins"
-$resp = Api GET '/customers/stats' $TOK
+$resp = Api GET '/customers/stats' $null $TOK
 $j = J $resp.b
 T 'A7.3' 'Customer stats' ($resp.s -eq 200 -and $j.totalCustomers -ge 18) "status=$($resp.s) total=$($j.totalCustomers)"
-$resp = Api GET '/customers/101/profile' $TOK
+$resp = Api GET '/customers/101/profile' $null $TOK
 T 'A7.4' 'Perfil cliente 101' ($resp.s -eq 200) "status=$($resp.s)"
 $qaId = $qaUser.user.id
 $resp = Api PUT "/customers/$qaId" @{ status = 'INACTIVE' } $TOK
@@ -147,13 +147,13 @@ T 'A7.5' 'Toggle estado cliente QA' ($resp.s -eq 200 -and $resp2.s -eq 200) "put
 $resp = Api POST '/promotions/codes/search' @{ page = 0; size = 20 } $TOK
 $j = J $resp.b
 T 'A8.1' 'Promo search total>=6' ($resp.s -eq 200 -and $j.totalElements -ge 6) "status=$($resp.s) total=$($j.totalElements)"
-$resp = Api GET '/promotions/codes/stats' $TOK
+$resp = Api GET '/promotions/codes/stats' $null $TOK
 T 'A8.2' 'Promo stats 200' ($resp.s -eq 200) "status=$($resp.s)"
 $resp = Api POST '/promotions/codes' @{ code = "QATEST$ts"; discountType = 'PERCENTAGE'; discountValue = 10; remainingUses = 5; active = $true } $TOK
 T 'A8.3' 'Crear promo QA' ($resp.s -in 200,201) "status=$($resp.s)"
 $resp = Api PUT "/promotions/codes/QATEST$ts" @{ discountValue = 15 } $TOK
 T 'A8.4' 'Actualizar promo QA' ($resp.s -eq 200) "status=$($resp.s)"
-$resp = Api DELETE "/promotions/codes/QATEST$ts" $TOK
+$resp = Api DELETE "/promotions/codes/QATEST$ts" $null $TOK
 T 'A8.5' 'Eliminar promo QA' ($resp.s -in 200,204) "status=$($resp.s)"
 
 # ============ A9 GUARDS ============
@@ -161,9 +161,9 @@ $resp = Api POST '/customers/_search' @{ page = 0; size = 1 }
 T 'A9.1' 'Sin token -> 401/403' ($resp.s -in 401,403) "status=$($resp.s)"
 $resp = Api POST '/customers/_search' @{ page = 0; size = 1 } $CTOK
 T 'A9.2' 'Token CLIENT en endpoint admin -> 403' ($resp.s -eq 403) "status=$($resp.s)"
-$resp = Api GET '/sales/stats' $CTOK
+$resp = Api GET '/sales/stats' $null $CTOK
 T 'A9.3' 'Token CLIENT en /sales/stats -> 403' ($resp.s -eq 403) "status=$($resp.s)"
-$resp = Api DELETE '/catalog/products/1' $CTOK
+$resp = Api DELETE '/catalog/products/1' $null $CTOK
 T 'A9.4' 'Token CLIENT borrando producto -> 403' ($resp.s -eq 403) "status=$($resp.s)"
 $resp = Api GET '/sales/stats/series?period=7d'
 T 'A9.5' 'Serie sin token -> 401/403' ($resp.s -in 401,403) "status=$($resp.s)"
@@ -185,8 +185,8 @@ $resp = Api PUT "/customers/$qaId" @{ status = 'DELETED' } $TOK
 if ($resp.s -ne 200) { Write-Output "CLEANUP: usuario QA $qaId status=$($resp.s) (queda como dato QA)" }
 $old = Api POST '/promotions/codes/search' @{ page = 0; size = 50 } $TOK
 $oldCodes = (J $old.b).content | Where-Object { $_.code -like 'QATEST*' }
-foreach ($c in $oldCodes) { $d = Api DELETE "/promotions/codes/$($c.code)" $TOK; Write-Output "CLEANUP promo $($c.code): $($d.s)" }
-$p113 = Api DELETE '/catalog/products/113' $TOK
+foreach ($c in $oldCodes) { $d = Api DELETE "/promotions/codes/$($c.code)" $null $TOK; Write-Output "CLEANUP promo $($c.code): $($d.s)" }
+$p113 = Api DELETE '/catalog/products/113' $null $TOK
 Write-Output "CLEANUP producto 113: $($p113.s)"
 
 # ============ RESUMEN ============

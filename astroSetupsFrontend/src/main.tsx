@@ -11,6 +11,8 @@ import './styles/admin.css';
 
 import App from './App';
 
+import ScrollToTop from './components/layout/ScrollToTop';
+
 import { CartProvider } from './pages/cart/Cart';
 
 import { Toaster } from 'sonner';
@@ -43,6 +45,8 @@ createRoot(
           <AuthInitializer>
 
             <App />
+
+            <ScrollToTop />
 
             <Toaster
               richColors

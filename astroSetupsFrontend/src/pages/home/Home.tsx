@@ -55,15 +55,17 @@ export default function Home({ faqRef }: HomeProps) {
     <div className="min-h-screen text-dark-text flex flex-col relative bg-app-gradient">
       <div className="relative z-10">
         {/* Carousel */}
-        <div className="relative">
-          <Carousel
-            slides={carouselSlides}
-            autoSlide={true}
-            slideInterval={4000}
-            showControls={true}
-            showIndicators={true}
-          />
-        </div>
+        <Container padding="large">
+          <div className="relative">
+            <Carousel
+              slides={carouselSlides}
+              autoSlide={true}
+              slideInterval={4000}
+              showControls={true}
+              showIndicators={true}
+            />
+          </div>
+        </Container>
 
         {/* Banner */}
         <Container padding="large" className="mt-6">

@@ -3,7 +3,7 @@ const TrackingPage = () => {
     <div className="min-h-screen flex flex-col bg-app-gradient">
       <main className="flex-grow flex flex-col items-center py-10">
         <div className="bg-dark-panel text-white w-full max-w-4xl p-6 rounded-md text-center">
-          <h1 className="text-[46px] font-bold font-montserrat">Rastrea tu Paquete</h1>
+          <h1 className="text-3xl sm:text-4xl lg:text-[46px] font-bold font-montserrat">Rastrea tu Paquete</h1>
         </div>
         <a href="/" className="text-white underline text-center block mt-6">Volver al inicio</a>
         <div className="text-white max-w-4xl px-6 mt-6 text-center">

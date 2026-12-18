@@ -1,7 +1,7 @@
 # Astro Setups - E-commerce Full Stack
 
 > Plataforma e-commerce para tienda de productos de hardware/componentes de PC
-> **Registro maestro del proyecto.** Actualizado: **17/11/2026**.
+> **Registro maestro del proyecto.** Actualizado: **18/12/2026**.
 
 ## Stack Tecnologico
 
@@ -187,7 +187,81 @@ npm run dev
 - **Despliegue vigente**: `docs/DEPLOY-VERCEL.md` · **Historico**: `docs/DEPLOY-STAGING.md`
 - **QA**: `docs/QA-GUIA-DE-PRUEBAS.md` + `docs/qa-suite-a.ps1`
 
-## Plan de Accion - Ajustes Criticos Beta (Septiembre 2026)
+## Plan de Accion - Feedback Beta Cerrada (Diciembre 2026) — VIGENTE
+
+> **Fuente:** `docs/Bitacora de errores, bugs y funcionalides Astrosetups Beta cerrada .xlsx`
+> (27 reportes de los clientes del grupo cerrado; leída y categorizada el 18/12/2026).
+>
+> **Reglas de avance:** historia de usuario por historia de usuario; **solo se avanza
+> con visto bueno del dueño del proyecto**; este README se actualiza tras **cada**
+> US implementada (estado + fecha + verificación).
+
+### Resumen de estado (18/12/2026)
+
+| Fase | Descripcion | Estado |
+|------|-------------|--------|
+| 0 | Plan de accion en este README (resumen + Fases A/B/C) | ✅ COMPLETADO (18/12/2026) |
+| A | Responsive 100% — 10 US | 🔄 EN CURSO (3/10) |
+| B | Bugs funcionales — 16 US (soluciones presentadas → visto bueno → implementar) | ⬜ pendiente |
+| C | Bloqueadas esperando al cliente (rastreo de paquete, forms.app) | ⛔ bloqueadas |
+
+> Leyenda: ⬜ PENDIENTE · 🔄 EN CURSO · ✅ COMPLETADA · ⛔ BLOQUEADA
+
+### Fase A — Responsive 100% (Objetivo 1)
+
+Criterio de aceptacion global: sin scroll horizontal en ningun viewport, sin elementos
+cortados o inaccesibles, sidebar/menu operativos en movil, panel admin operativo en
+tablet. Verificacion por US: `npm run lint && npm run build` + checklist manual en
+DevTools (320/375/414/768/1024/1280/1440/2560 px).
+
+| US | Historia | Corrige bitacora | Estado |
+|----|----------|------------------|--------|
+| A1 | Scroll-to-top en cada cambio de ruta + tipografia responsive de paginas estaticas | Filas 2, 8, 10 (scroll) | ✅ COMPLETADA (18/12/2026): nuevo `src/components/layout/ScrollToTop.tsx` montado en `main.tsx` (ignora rutas con hash para no romper el ancla `#faq`); `text-[64px]`/`text-[46px]` de NotFound, privacyPolicies, conditions y TrackingPage → escalados con breakpoints. Verificado: `npm run lint` 0 errores + `npm run build` OK |
+| A2 | Header: colapsar SearchBar en movil, fix boton "PERSONALIZA TU PC" vacio (1024–1280px), ajuste laptop 15" | Filas 5, 10 | ✅ COMPLETADA (18/12/2026): SearchBar con ancho fijo por breakpoint (`w-36 md:w-44 lg:w-48 xl:w-56`, input `w-full min-w-0`) y oculta `< sm` → ahora vive en el drawer movil (nuevo bloque en `NavbarMobileMenu`); CTA con emoji visible entre lg–xl (antes boton vacio); texto "Iniciar Sesion" oculto `< sm`. Verificado: `npm run lint` 0 errores + `npm run build` OK |
+| A3 | Home: CategoryGrid responsive, alturas/tilulos escalables, banner QHD 2560x1440 con proporcion | Filas 3, 10 | ✅ COMPLETADA (18/12/2026): Carrusel envuelto en `Container` (max-w-7xl) — a QHD ya no ocupa 2560×1440 toda la pantalla; `CategoryCard` alturas `h-32 sm:h-40 lg:h-48` + texto/padding escalables; `CategoryGrid` gap `gap-3 sm:gap-6`; titulo "Explora Nuestros Productos" `text-2xl sm:text-3xl lg:text-4xl`; `CustomSetup` `py-12…lg:py-20` + `min-h-[480px] lg:min-h-[600px]`. Verificado: `npm run lint` 0 errores + `npm run build` OK |
+| A4 | Catalogo: drawer de filtros en movil, columnas de ProductGrid, acciones de ProductCard en tactil | Fila 11 | ⬜ |
+| A5 | Detalle de producto: gaps y galeria de thumbnails | Filas 8, 10 | ⬜ |
+| A6 | Checkout/Carrito: Checkoutform y Ordersummary (0 breakpoints hoy) | Fila 21 (parte diseno) | ⬜ |
+| A7 | Auth + paginas estaticas: Login, Register, 404, legales, contacto | Fila 10 (generico) | ⬜ |
+| A8 | Footer: subcomponentes con 0 breakpoints | — | ⬜ |
+| A9 | Panel admin: @media en admin.css (sidebar→drawer), tablas con overflow-x, modales | — | ⬜ |
+| A10 | Verificacion responsive final (checklist completo de breakpoints) | Todas | ⬜ |
+
+### Fase B — Bugs funcionales (Objetivo 2)
+
+> Soluciones propuestas el 18/12/2026; cada US se implementa tras el visto bueno
+> correspondiente del dueño.
+
+| US | Bitacora | Problema | Solucion propuesta | Estado |
+|----|----------|----------|--------------------|--------|
+| B1 | Fila 6 | Termino de busqueda persiste entre paginas | Limpiar SearchBar al cambiar de ruta | ⬜ |
+| B2 | Fila 7 | Sin contador en el icono del carrito | Conectar CartIcon.tsx (hoy codigo muerto) en Navbar con useCart | ⬜ |
+| B3 | Fila 9 | Logueado le piden completar datos otra vez | Prefill del checkout desde useAuth + estado de sesion | ⬜ |
+| B4 | Fila 13 | Error 401 al loguear | Diagnostico + mensaje claro "credenciales incorrectas" | ⬜ |
+| B5 | Fila 14 | Clic central en FAQ no navega | Anclas reales `<a href="#faq">` en vez de botones con scrollIntoView | ⬜ |
+| B6 | Fila 16 | Pestana Ofertas vacia | Promotions.tsx consulta _search con hasDiscount=true | ⬜ |
+| B7 | Fila 17 | Home lento al cargar | loading="lazy" + React.lazy por rutas + comprimir imagenes (8.2 MB) | ⬜ |
+| B8 | Filas 18-19 | Orden de precio no respeta valores | Fix SortDropdown (sortBy no soportado cae a fallback "name") + backend | ⬜ |
+| B9 | Filas 3, 20 | Carrusel/banner sin enlaces | Link por slide en PromoBanner/Carousel (incluye redirect del banner QHD) | ⬜ |
+| B10 | Fila 21 | Checkout sin telefono/documento/país-select/crear cuenta/empresa; pagos | Renderizar campo phone (ya en el tipo), selects desde /shipping/cities, checkbox crear cuenta, campo empresa; ajustes menores en DTOs | ⬜ |
+| B11 | Filas 22-23 | Admin: pendientes no enlazan, "ver todos" va al home, clic en pedido no hace nada | KPI clicable → /admin/orders?status=PENDING; fix link roto; fila → modal detalle | ⬜ |
+| B12 | Fila 24 | Reordenar dashboard | Mover "pedidos pendientes" encima de "mas vendidos" | ⬜ |
+| B13 | Fila 25 | Campana de notificaciones vacia | Feature con backend (entidad + endpoints): nuevas ordenes + solicitudes PC (tras Fase C) | ⬜ |
+| B14 | Fila 26 | Ojo de contrasena | Toggle type password/text en Login y Register | ⬜ |
+| B15 | Fila 27 | Producto sin SKU ni dimensiones | Backend: campos sku/weight/width/height/length en Product + DTOs + form admin | ⬜ |
+| B16 | Fila 28 | Busqueda exacta ("rtx5060" no encuentra "RTX 5060") | Backend: normalizar espacios, escapar %/_, buscar en name+brand+description | ⬜ |
+
+### Fase C — Bloqueadas (esperan al cliente)
+
+| US | Bitacora | Que se necesita | Estado |
+|----|----------|-----------------|--------|
+| C1 | Fila 12 (rastreo) | Explicacion del cliente: busqueda por numero de orden o API de transportadora (el endpoint `GET /api/sales/orders/{id}/tracking` ya existe) | ⛔ |
+| C2 | Filas 4, 15 (formulario PC) | URL/ID + credenciales de forms.app (`src/config/formsApp.ts`; el modal FormsAppModal.tsx ya esta listo) | ⛔ |
+| C3 | Fila 25 (notificaciones de solicitudes) | Depende de C2 | ⛔ |
+
+---
+
+## Plan de Accion - Ajustes Criticos Beta (Septiembre 2026) — HISTORICO
 
 > Objetivo: Corregir funcionalidades criticas para despliegue beta con grupo cerrado.
 
@@ -609,7 +683,9 @@ automático), 750 hrs/mes gratis. Pasos detallados en `docs/DEPLOY-VERCEL.md` (A
 
 ### Post-beta (siguiente etapa)
 
-1. Consolidar y corregir el **feedback del grupo cerrado** (lista por definir).
+1. ~~Consolidar y corregir el **feedback del grupo cerrado** (lista por definir)~~ →
+   **EN CURSO**: ver "Plan de Accion - Feedback Beta Cerrada (Diciembre 2026)" arriba
+   (Fases A/B/C; fuente: bitácora en `docs/`).
 2. **Migración a PostgreSQL** (Neon/Supabase/RDS) para la fase pública:
    driver + dialecto + conversión del dump; sin bloqueos de código.
 3. Backlog completo: ver `astrosetupsback/CONTEXT.md` §7 y READMEs por componente.

@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { X, LogOut, Shield } from 'lucide-react';
 import { useAuth } from '@/hooks/useAuth';
+import { SearchBar } from './SearchBar';
 
 interface NavbarMobileMenuProps {
   isOpen: boolean;
@@ -79,6 +80,12 @@ export function NavbarMobileMenu({ isOpen, onClose, onFAQClick }: NavbarMobileMe
           >
             <X className="w-6 h-6" />
           </button>
+        </div>
+
+        <div className="p-4 border-b border-gray-600">
+          <div className="flex items-center bg-dark-surface rounded-md border border-gray-500/30">
+            <SearchBar onSearchSubmit={handleLinkClick} />
+          </div>
         </div>
 
         <nav className="py-4">

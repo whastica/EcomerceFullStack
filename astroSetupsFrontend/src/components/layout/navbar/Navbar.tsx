@@ -60,9 +60,11 @@ export function Navbar({
 
               <Link
                 to="/custom-pc"
+                aria-label="Personaliza tu PC"
                 className="ml-2 px-3 py-1.5 bg-gradient-to-r from-brand to-brand-hover text-white rounded-lg font-bold text-[11px] shadow-md hover:scale-105 transition-all whitespace-nowrap border border-brand-light"
               >
                 <span className="hidden xl:inline">🖥️ PERSONALIZA TU PC</span>
+                <span className="xl:hidden" aria-hidden="true">🖥️</span>
               </Link>
             </div>
           </div>
@@ -132,12 +134,12 @@ export function Navbar({
                   className="flex items-center text-white text-[11px] hover:text-lime transition-all whitespace-nowrap px-1"
                 >
                   <User className="w-4 h-4 mr-1 flex-shrink-0" />
-                  <span className="font-medium">Iniciar Sesión</span>
+                  <span className="font-medium hidden sm:inline">Iniciar Sesión</span>
                 </Link>
               )}
             </div>
 
-            <div className="relative flex items-center bg-dark-panel rounded-md border border-gray-500/30">
+            <div className="relative hidden sm:flex items-center bg-dark-panel rounded-md border border-gray-500/30 w-36 md:w-44 lg:w-48 xl:w-56">
               <SearchBar />
             </div>
 

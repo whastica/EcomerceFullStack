@@ -22,7 +22,7 @@ export default function ExploreProducts({
   return (
     <Container padding="large" className={`pt-0 ${className}`}>
       <div className="p-6">
-        <h2 className="text-4xl font-bold mb-6 text-dark-text text-shadow-dark">
+        <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold mb-6 text-dark-text text-shadow-dark">
           {title}
         </h2>
         {isLoading ? (
